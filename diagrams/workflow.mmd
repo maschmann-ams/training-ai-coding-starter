@@ -1,0 +1,8 @@
+---
+config:
+  htmlLabels: false
+---
+flowchart LR
+    Auftrag["Auftrag"] --> Kontext["Kontext"] --> Plan["Plan"]
+    Plan --> Ausfuehrung["Ausführung"] --> Tests["Tests"] --> Review["Review"]
+    Review --> Erkenntnisse["Erkenntnisse / Verbesserung"] --> Auftrag

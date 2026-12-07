@@ -1,0 +1,9 @@
+---
+config:
+  htmlLabels: false
+---
+flowchart LR
+    Du["Du"] --> Auftrag["Auftrag"] --> Modell["Modell"]
+    Modell <--> Harness["Harness"] <--> Werkzeuge["Werkzeuge / Umgebung"]
+    Kontext["Kontext"] --> Modell
+    Harness --> Feedback["Feedback / Tests / Freigaben"]

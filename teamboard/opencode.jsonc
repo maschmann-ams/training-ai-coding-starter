@@ -1,0 +1,23 @@
+// Schulungskonfiguration für OpenCode V2 – nur für den fiktiven TeamBoard-Ordner.
+// Ohne diese Datei erlaubt OpenCode standardmäßig fast alle Aktionen ohne Rückfrage.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Grundregel: vor Änderungen, Shell und Webzugriff fragen
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    // Ausnahmen: lesende Git-Befehle und Tests ohne Rückfrage
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "python -m pytest *", "effect": "allow" },
+    { "action": "shell", "resource": "python3 -m pytest *", "effect": "allow" }
+  ],
+  "policies": [
+    // Harte Grenzen: kein Prompt, gilt auch nach „Allow always“
+    { "action": "tool.use", "resource": "shell:git push *", "effect": "deny" },
+    { "action": "tool.use", "resource": "read:*/.ssh/*", "effect": "deny" },
+    { "action": "mcp.use", "resource": "*", "effect": "deny" }
+  ]
+}

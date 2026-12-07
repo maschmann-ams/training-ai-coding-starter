@@ -1,0 +1,9 @@
+---
+config:
+  htmlLabels: false
+---
+flowchart LR
+    Harness["Copilot / Harness"] --> Client["MCP-Client"]
+    Client --> Server["MCP-Server"] --> Daten["API / Daten"]
+    Freigabe["Tool-Freigabe"] --> Client
+    Rechte["Prozess- und Datenrechte"] --> Server
