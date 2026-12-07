@@ -17,7 +17,7 @@ style: |
 # AI in der Softwareentwicklung
 ## Vom Copilot zum AI-Agenten
 
-Schulung · 6 Stunden inklusive Pausen
+Schulung
 
 ---
 
@@ -224,9 +224,9 @@ Kein pytest vorhanden? Testfälle auf Papier und Peer Review.
 
 ![MCP-Verbindung und Rechte](diagrams/mcp.svg)
 
-- Beispiele: GitHub, Dokumentationssuche, Browser, internes Wissen
-- MCP vereinheitlicht Schnittstellen – **nicht die Vertrauenswürdigkeit**
-- Lokaler Server = ausführbarer Code; Rechte und Isolation separat prüfen
+- Context7: Dokumentation · codebase-memory-mcp: Codepfade · GitHub MCP: Issues
+- Schnittstellen sind standardisiert – **Vertrauenswürdigkeit und Rechte prüfen**
+- Lokaler Server = ausführbarer Code; Beispiele und Fallbacks in Unterlage 5
 
 ---
 

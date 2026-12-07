@@ -1,6 +1,6 @@
 # AI in der Softwareentwicklung: Vom Copilot zum AI-Agenten
 
-**Schulungsunterlage · Stand der Recherche: 04.12.2026** · Ergänzt `02-folien.md`, `04-uebungsmaterial.md` und den Übungsordner `teamboard/`.
+**Schulungsunterlage · Stand der Recherche: 07.12.2026** · Ergänzt `02-folien.md`, `04-uebungsmaterial.md` und den Übungsordner `teamboard/`.
 
 ## 1. Vom Vorschlag zum Agenten
 
@@ -140,10 +140,85 @@ flowchart LR
 | --- | --- | --- |
 | GitHub MCP | Repositories, Issues und Pull Requests im Arbeitsfluss recherchieren | Authentifizierung, Repository- und Schreibrechte; Oberfläche und Organisationsrichtlinie. |
 | Dokumentations-MCP, z. B. Context7 | Aktuelle Bibliotheksdokumentation auffinden | Quellen, Datenabfluss, externe Dienstbedingungen und Verfügbarkeit; Aussagen gegen Originaldokumentation prüfen. |
+| codebase-memory-mcp | Repository lokal indexieren und Codebeziehungen untersuchen | Umfang und Speicherort des Index, Prozessrechte und Freigabe für den Code prüfen; Ergebnisse am Quellcode verifizieren. |
 | Playwright MCP | UI-Zustände ansehen und Browseraktionen durchführen | Nur freigegebene Testumgebungen und Dummy-Daten; Browser-, Netzwerk- und Sitzungsrechte. |
 | Interner Wissens-/Ticket-MCP | Projektinformationen gezielt auffinden | Klassifizierung, Mandantentrennung, Freigaben, Protokollierung und Löschregeln. |
 
 Das sind **Kandidaten, keine generelle Installationsliste**. Ein vorhandenes CLI oder eine Suche kann für eine einzelne Aufgabe ausreichen. Für Copilot CLI beschreibt GitHub den GitHub-MCP-Server als integriert; Verfügbarkeit und Zugriff hängen dennoch von Authentifizierung und Richtlinien ab. [8]
+
+### Drei MCP-Server praktisch nutzen
+
+Die folgenden Beispiele sind **optional**, keine Freigabe zur Installation. Kläre zuerst Organisationsrichtlinien, Herkunft, Version und Rechte. Nutze eine getrennte, freigegebene Demo-Umgebung mit fiktiven Daten. Die mitgelieferte `teamboard/opencode.jsonc` sperrt MCP bewusst; sie bleibt unverändert. Für eine Demo genügt es nicht, dort einen Server einzutragen. Verwende eine gesonderte, freigegebene Umgebung und beachte auch übergeordnete Policies.
+
+| Server | Beispielauftrag | Datenfluss und Prüfung |
+| --- | --- | --- |
+| Context7 | „Finde die offizielle Dokumentation zur passenden Python-Bibliotheksversion und nenne die Quelle.“ | Suchanfrage und Tool-Argumente gehen an einen externen Dienst. Keine vertraulichen Inhalte senden; die gefundene Aussage in der Originaldokumentation prüfen. |
+| codebase-memory-mcp | „Indexiere die freigegebene TeamBoard-Kopie und erkläre den Weg vom API-Aufruf zur Validierung mit Fundstellen.“ | Der lokale Prozess liest Projektdateien und legt einen lokalen Index an. Nur freigegebene Dateien indexieren, Speicherort und Löschregeln prüfen; Ergebnisse mit dem Quellcode vergleichen. Der Graph zeigt keine vollständige Laufzeitbeobachtung. |
+| GitHub MCP | „Fasse ein freigegebenes öffentliches Repository und seine offenen Issues mit Links zusammen.“ | Anfragen und Zugangsdaten gehen an GitHub; Ergebnisse können im Agentenkontext und beim Modellanbieter landen. Nutze die kleinsten erforderlichen Rechte und kontrolliere Fundstellen. |
+
+Falls ein Server, Konto, Netzwerk oder eine Freigabe fehlt: Recherchiere die Dokumentation im Browser, lies die TeamBoard-Dateien direkt oder öffne das öffentliche Repository im Browser. Der Sicherheitscheck und Übung 4 funktionieren ohne MCP-Verbindung.
+
+#### Beispiel: Copilot CLI
+
+Context7 nutzt hier HTTP, codebase-memory-mcp einen zuvor aus einer geprüften Release-Quelle installierten lokalen Prozess. Ergänze die Einträge in einer bestehenden `~/.copilot/mcp-config.json`, statt die Datei zu überschreiben. Projektbezogen ist auch `.mcp.json` im Repository möglich; Projektdateien haben Vorrang vor gleichnamigen globalen Einträgen und setzen einen vertrauten Ordner voraus. Ersetze den ausführbaren Pfad durch den tatsächlichen Installationspfad. [8, 22, 23]
+
+```json
+{
+  "mcpServers": {
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": { "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}" },
+      "tools": ["*"]
+    },
+    "codebase-memory-mcp": {
+      "type": "local",
+      "command": "/path/to/codebase-memory-mcp",
+      "args": [],
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+Setze `CONTEXT7_API_KEY` außerhalb der Datei und der Shell-Historie nach den Vorgaben Deiner Umgebung. Falls Du keinen Schlüssel verwendest, entferne den gesamten `headers`-Eintrag; Verfügbarkeit und Kontingent können eingeschränkt sein. GitHub MCP ist in Copilot CLI bereits integriert: Prüfe mit `/mcp` den Status und die angebotenen Tools, statt einen zweiten GitHub-Server anzulegen. Der integrierte Server ist nicht allein durch dieses Beispiel auf lesende Tools begrenzt: Prüfe Freigaben und Zugriffsrechte vor jedem Aufruf. [8]
+
+#### Beispiel: OpenCode V2
+
+Ergänze die Server unter `mcp.servers` in einer bestehenden projektlokalen `opencode.jsonc` oder global unter `~/.config/opencode/opencode.jsonc`; nicht die übrigen Einstellungen überschreiben. Projektkonfigurationen und verwaltete Vorgaben können andere Einstellungen überlagern. Ein gleichnamiger Servereintrag wird als Ganzes ersetzt. Der lokale Pfad ist anzupassen. [24]
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "oauth": false,
+        "headers": { "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}" }
+      },
+      "codebase-memory-mcp": {
+        "type": "local",
+        "command": ["/path/to/codebase-memory-mcp"]
+      },
+      "github-readonly": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/readonly",
+        "oauth": {
+          "client_id": "{env:GITHUB_MCP_CLIENT_ID}",
+          "client_secret": "{env:GITHUB_MCP_CLIENT_SECRET}",
+          "redirect_uri": "http://127.0.0.1:19876/callback"
+        }
+      }
+    }
+  }
+}
+```
+
+Das Context7-Beispiel verwendet einen API-Schlüssel aus der Umgebung, nicht aus der Konfigurationsdatei. Das GitHub-Beispiel setzt eine vorab registrierte und freigegebene OAuth-App voraus: Hinterlege Client-ID und Client-Secret in der Umgebung; die Callback-URL muss zur Registrierung passen. GitHub unterstützt für diesen Server keine dynamische Clientregistrierung. Ohne freigegebene App nutze den Browser-Fallback. Prüfe `opencode mcp list`, öffne bei ausstehender Anmeldung `/mcps` und folge dem Anmeldedialog. Der GitHub-Endpunkt bietet lesende Tools an; das ersetzt weder die Einschränkung der Kontorechte noch eine Prüfung der übertragenen Daten. [24, 25, 26] Der Status „verbunden“ belegt nicht, dass jeder Auftrag berechtigt oder sicher ist.
+
+Die lokalen Indexdaten bleiben laut Anbieter auf dem Rechner; Abfragen und Ergebnisse können jedoch über den Agenten an das konfigurierte Modell übertragen werden. Auch eine Read-only-Toolauswahl ist keine Prozessisolation. [23]
 
 ### Sicherheitscheck vor der Integration
 
@@ -189,7 +264,7 @@ Im TeamBoard-Beispiel besteht der vorhandene Test, obwohl `"  "` nach der bisher
 
 ## Quellen und weiterführende Links
 
-Recherche: 27.11.2026, OpenCode, Abrechnung und Skills ergänzt am 04.12.2026 (OpenCode V2.4). Produktdokumentation und Verfügbarkeit können sich ändern; überprüfe sie vor der Durchführung erneut.
+Recherche: 27.11.2026, OpenCode, Abrechnung und Skills ergänzt am 04.12.2026 (OpenCode V2.4), MCP-Beispiele ergänzt am 07.12.2026. Produktdokumentation und Verfügbarkeit können sich ändern; überprüfe sie vor der Durchführung erneut.
 
 1. [Martin Fowler: Harness Engineering](https://martinfowler.com/articles/harness-engineering.html) – Steuerung und Feedback.
 2. [Martin Fowler: Context Engineering for Coding Agents](https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html) – Kontextmechanismen.
@@ -212,5 +287,10 @@ Recherche: 27.11.2026, OpenCode, Abrechnung und Skills ergänzt am 04.12.2026 (O
 19. [OpenCode: Permissions](https://opencode.ai/docs/permissions/) – Standardregeln, Scanner, Shell-Rechte.
 20. [OpenCode: Policies](https://opencode.ai/docs/policies/).
 21. [GitHub: Models and pricing for GitHub Copilot](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing) und [Usage-based billing for organizations](https://docs.github.com/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises).
+22. [Context7: Einrichtung und Nutzung](https://github.com/upstash/context7#installation).
+23. [codebase-memory-mcp: Einrichtung und Funktionsumfang](https://github.com/DeusData/codebase-memory-mcp#readme).
+24. [OpenCode V2: MCP-Server](https://opencode.ai/docs/mcp-servers) und [Konfiguration](https://opencode.ai/docs/config).
+25. [GitHub: Remote MCP Server](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md).
+26. [GitHub: Authentication for host integrations](https://github.com/github/github-mcp-server/blob/main/docs/host-integration.md#authentication-and-authorization).
 
 [3]: https://docs.github.com/en/copilot/reference/custom-instructions-support
