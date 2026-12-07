@@ -8,11 +8,9 @@
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "webfetch", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
-    // Ausnahmen: lesende Git-Befehle und Tests ohne Rückfrage
+    // Ausnahmen: lesende Git-Befehle ohne Rückfrage
     { "action": "shell", "resource": "git status *", "effect": "allow" },
-    { "action": "shell", "resource": "git diff *", "effect": "allow" },
-    { "action": "shell", "resource": "python -m pytest *", "effect": "allow" },
-    { "action": "shell", "resource": "python3 -m pytest *", "effect": "allow" }
+    { "action": "shell", "resource": "git diff *", "effect": "allow" }
   ],
   "policies": [
     // Harte Grenzen: kein Prompt, gilt auch nach „Allow always“

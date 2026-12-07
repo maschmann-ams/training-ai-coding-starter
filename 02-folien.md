@@ -206,11 +206,11 @@ Fallback: Papier und Peer Review.
 **25 Minuten · zu zweit**
 
 1. Plant die Änderung an TeamBoard.
-2. Prüft `None`, Leerzeichen und einen gültigen Titel.
+2. Prüft `null`, Leerzeichen und einen gültigen Titel.
 3. Prüft auch, ob ungültige Eingaben gespeichert werden.
 4. Betrachtet Diff und Teststatus: ausgeführt oder nur geprüft?
 
-Kein pytest vorhanden? Testfälle auf Papier und Peer Review.
+Umgebung nicht vorbereitet? Testfälle auf Papier und Peer Review.
 
 ---
 
@@ -283,7 +283,7 @@ Ein zweiter Agent ergänzt den Review – er ersetzt ihn nicht.
 
 **15 Minuten · zu zweit**
 
-1. Verfolgt `post_task` bis zum Speichern.
+1. Verfolgt `postTask` bis zum Speichern.
 2. Belegt zwei Schritte anhand der Dateien.
 3. Findet ein Gegenbeispiel zur Aussage „Alle ungültigen Titel werden abgefangen“.
 4. Was lässt sich anhand der Auszüge nicht wissen?

@@ -33,7 +33,7 @@ Ein Harness ersetzt weder fachliche Verantwortung noch eine technische Sicherhei
 3. **Grenzen:** Was darf gelesen, geändert, ausgeführt oder ausdrücklich nicht getan werden?
 4. **Abnahme:** Welche Fälle, Tests, Belege und Review-Ergebnisse sind erforderlich?
 
-Beispiel: „Prüfe im fiktiven TeamBoard die Titelvalidierung. Ändere nur Validierung und zugehörige Tests. Ein Titel ist gültig, wenn er nach `strip()` nicht leer ist; speichere ungültige Eingaben nicht. Zeige Diff, Testausgabe und offene Fragen. Kein Push.“ Der Auftrag ist besser prüfbar als „Mach es richtig“, garantiert aber kein korrektes Ergebnis.
+Beispiel: „Prüfe im fiktiven TeamBoard die Titelvalidierung. Ändere nur Validierung und zugehörige Tests. Ein Titel ist gültig, wenn er nach `trim()` nicht leer ist; speichere ungültige Eingaben nicht. Zeige Diff, Testausgabe und offene Fragen. Kein Push.“ Der Auftrag ist besser prüfbar als „Mach es richtig“, garantiert aber kein korrektes Ergebnis.
 
 ### Basisdateien: wofür und wo?
 
@@ -152,7 +152,7 @@ Die folgenden Beispiele sind **optional**, keine Freigabe zur Installation. Klä
 
 | Server | Beispielauftrag | Datenfluss und Prüfung |
 | --- | --- | --- |
-| Context7 | „Finde die offizielle Dokumentation zur passenden Python-Bibliotheksversion und nenne die Quelle.“ | Suchanfrage und Tool-Argumente gehen an einen externen Dienst. Keine vertraulichen Inhalte senden; die gefundene Aussage in der Originaldokumentation prüfen. |
+| Context7 | „Finde die offizielle Dokumentation zur passenden TypeScript-Bibliotheksversion und nenne die Quelle.“ | Suchanfrage und Tool-Argumente gehen an einen externen Dienst. Keine vertraulichen Inhalte senden; die gefundene Aussage in der Originaldokumentation prüfen. |
 | codebase-memory-mcp | „Indexiere die freigegebene TeamBoard-Kopie und erkläre den Weg vom API-Aufruf zur Validierung mit Fundstellen.“ | Der lokale Prozess liest Projektdateien und legt einen lokalen Index an. Nur freigegebene Dateien indexieren, Speicherort und Löschregeln prüfen; Ergebnisse mit dem Quellcode vergleichen. Der Graph zeigt keine vollständige Laufzeitbeobachtung. |
 | GitHub MCP | „Fasse ein freigegebenes öffentliches Repository und seine offenen Issues mit Links zusammen.“ | Anfragen und Zugangsdaten gehen an GitHub; Ergebnisse können im Agentenkontext und beim Modellanbieter landen. Nutze die kleinsten erforderlichen Rechte und kontrolliere Fundstellen. |
 
