@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": { "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}" },
+      "tools": ["*"]
+    },
+    "codebase-memory-mcp": {
+      "type": "local",
+      "command": "/path/to/codebase-memory-mcp",
+      "args": [],
+      "tools": ["*"]
+    }
+  }
+}
